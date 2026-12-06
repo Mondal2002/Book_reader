@@ -25,3 +25,4 @@ audio_*.mp3
 # Editor and OS files
 .DS_Store
 Thumbs.db
+template.yaml
