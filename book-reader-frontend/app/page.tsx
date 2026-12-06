@@ -74,6 +74,7 @@ export default function Home() {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            Accept: "audio/mpeg",
           },
           body: JSON.stringify({
             text,
@@ -83,6 +84,13 @@ export default function Home() {
 
       if (!response.ok) {
         throw new Error("Audio generation failed");
+      }
+
+      const contentType = response.headers.get("content-type");
+      if (!contentType?.includes("audio/mpeg")) {
+        throw new Error(
+          `Expected audio/mpeg but received ${contentType ?? "unknown content type"}`,
+        );
       }
 
       const blob = await response.blob();
