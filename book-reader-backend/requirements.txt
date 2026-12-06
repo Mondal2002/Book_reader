@@ -5,3 +5,4 @@ pydantic
 edge-tts
 python-dotenv
 openai
+groq

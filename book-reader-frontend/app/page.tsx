@@ -1,7 +1,10 @@
 "use client";
 
 import { useState, type ChangeEvent } from "react";
-import { extractTextWithPaddle } from "../lib/paddler-ocr";
+// import { extractTextWithPaddle } from "../lib/paddler-ocr";
+
+import { Capacitor } from "@capacitor/core";
+import { extractText } from "../lib/ocr";
 
 export default function Home() {
   const [text, setText] = useState("");
@@ -17,7 +20,7 @@ export default function Home() {
     setLoading(true);
 
     try {
-      const rawText = await extractTextWithPaddle(file);
+      const rawText = await extractText(file);
 
       setText(rawText);
       setAudioUrl("");
