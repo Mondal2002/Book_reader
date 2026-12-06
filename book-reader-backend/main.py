@@ -1,0 +1,45 @@
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+from services.llm import clean_text
+from fastapi.responses import FileResponse
+from fastapi.middleware.cors import CORSMiddleware
+
+from services.tts import generate_audio
+
+app = FastAPI()
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+class OCRRequest(BaseModel):
+    text: str
+
+
+@app.post("/correct")
+async def correct_text(data: OCRRequest):
+
+    corrected = clean_text(data.text)
+
+    return {
+        "corrected_text": corrected
+    }
+
+
+
+@app.post("/audio")
+async def create_audio(data: OCRRequest):
+
+    filename = await generate_audio(data.text)
+
+    return FileResponse(
+        filename,
+        media_type="audio/mpeg",
+        filename="book.mp3"
+    )

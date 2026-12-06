@@ -1,0 +1,27 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and local environments
+node_modules/
+venv/
+.venv/
+
+# Build output and caches
+.next/
+out/
+build/
+.dist/
+coverage/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+
+# Local data and generated audio
+book-reader-backend/uploads/
+audio_*.mp3
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
