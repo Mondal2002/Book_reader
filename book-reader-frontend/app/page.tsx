@@ -33,7 +33,7 @@ export default function Home() {
             body: JSON.stringify({
               text: rawText,
             }),
-          }
+          },
         );
 
         if (!response.ok) {
@@ -68,15 +68,18 @@ export default function Home() {
     setAudioLoading(true);
 
     try {
-      const response = await fetch("http://localhost:8000/audio", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        "https://nfd30s1kz1.execute-api.ap-south-1.amazonaws.com/Prod/audio",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            text,
+          }),
         },
-        body: JSON.stringify({
-          text,
-        }),
-      });
+      );
 
       if (!response.ok) {
         throw new Error("Audio generation failed");
