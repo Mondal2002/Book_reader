@@ -1,9 +1,6 @@
 "use client";
 
 import { useState, type ChangeEvent } from "react";
-// import { extractTextWithPaddle } from "../lib/paddler-ocr";
-
-import { Capacitor } from "@capacitor/core";
 import { extractText } from "../lib/ocr";
 
 export default function Home() {
