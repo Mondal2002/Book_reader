@@ -17,10 +17,40 @@ export default function Home() {
     setLoading(true);
 
     try {
-      const result = await extractText(file);
+      const rawText = await extractText(file);
 
-      setText(result);
+      setText(rawText);
       setAudioUrl("");
+
+      try {
+        const response = await fetch(
+          "https://nfd30s1kz1.execute-api.ap-south-1.amazonaws.com/Prod/correct",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              text: rawText,
+            }),
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("Text correction failed");
+        }
+
+        const result: { corrected_text?: unknown } = await response.json();
+
+        if (typeof result.corrected_text !== "string") {
+          throw new Error("Text correction returned an invalid response");
+        }
+
+        setText(result.corrected_text);
+      } catch (err) {
+        console.error(err);
+        alert("Text extracted, but could not be improved");
+      }
     } catch (err) {
       console.error(err);
       alert("OCR Failed");
@@ -104,7 +134,7 @@ export default function Home() {
         📷 Choose Image
       </label>
 
-      {loading && <p>🔍 Extracting text...</p>}
+      {loading && <p>🔍 Extracting and improving text...</p>}
 
       {text && (
         <>

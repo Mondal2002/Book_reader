@@ -4,7 +4,7 @@ from pydantic import BaseModel
 from services.llm import clean_text
 from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
-
+from mangum import Mangum
 from services.tts import generate_audio
 
 app = FastAPI()
@@ -21,7 +21,11 @@ app.add_middleware(
 class OCRRequest(BaseModel):
     text: str
 
+@app.get("/")
+def home():
+    return {"message": "hello"}
 
+handler = Mangum(app)
 @app.post("/correct")
 async def correct_text(data: OCRRequest):
 
